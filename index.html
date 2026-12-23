@@ -1,9 +1,1291 @@
-<html>
- 
-<body>
-  <h1>Jon Barnes</h1>
-  <p>Welcome to my website!</p>
-  <img src="https://content.codecademy.com/articles/github-pages-via-web-app/happy-ice-cream.gif" />
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paper-a-Day Open Geoscience · Jonathan Barnes (gisforsem.github.io)</title>
+  <meta name="description" content="A reproducible geoscience paper a day powered by domain geology, Python scientific computing, OpenAI GPT-6.3 Astra, and aiXiv's multi-agent peer-review ecosystem." />
+
+  <!-- Google Fonts: Newsreader (Editorial Serif), Inter (UI/Body), JetBrains Mono (Technical Metadata) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            alabaster: '#FAFBFD',
+            surface: '#FFFFFF',
+            hairline: '#E2E8F0',
+            ink: '#0F172A',
+            muted: '#475569',
+            cobalt: '#005AB5',
+            'cobalt-dark': '#00448A',
+            tealgeo: '#0F766E',
+            ambergeo: '#C26A00',
+          },
+          fontFamily: {
+            serif: ['Newsreader', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Subtle topographic/contour dot texture for hero depth */
+    .geo-grid-bg {
+      background-image: radial-gradient(#CBD5E1 0.85px, transparent 0.85px);
+      background-size: 24px 24px;
+    }
+
+    /* Smooth slide-over drawer transitions */
+    .drawer-backdrop {
+      transition: opacity 0.25s ease;
+    }
+    .drawer-panel {
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Accessible focus outlines */
+    :focus-visible {
+      outline: 2px solid #005AB5;
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+
+<body class="bg-alabaster text-ink font-sans antialiased selection:bg-cobalt/15 selection:text-cobalt">
+
+  <!-- ===================================================================== -->
+  <!-- 1. STICKY MINIMAL NAVBAR                                              -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-alabaster/90 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand Mark -->
+        <a href="#top" class="flex items-center gap-2.5 group">
+          <!-- Subtle Geometric Mineral / Topographic Contour SVG Icon -->
+          <span class="w-8 h-8 rounded-lg bg-cobalt/10 border border-cobalt/20 flex items-center justify-center text-cobalt group-hover:bg-cobalt group-hover:text-white transition-colors">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="12 2 20 7 20 17 12 22 4 17 4 7 12 2" />
+              <polygon points="12 6.5 16.5 9.25 16.5 14.75 12 17.5 7.5 14.75 7.5 9.25 12 6.5" opacity="0.65" />
+              <circle cx="12" cy="12" r="1.5" fill="currentColor" />
+            </svg>
+          </span>
+          <span class="font-mono text-sm font-semibold tracking-tight text-ink">gisforsem.github.io</span>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-muted" aria-label="Primary Navigation">
+          <a href="#thesis" class="hover:text-cobalt transition-colors">Thesis</a>
+          <a href="#stack" class="hover:text-cobalt transition-colors">Stack</a>
+          <a href="#pipeline" class="hover:text-cobalt transition-colors">Pipeline</a>
+          <a href="#papers" class="hover:text-cobalt transition-colors">Paper Log</a>
+          <a href="#integrity" class="hover:text-cobalt transition-colors">Integrity</a>
+          <a href="#about" class="hover:text-cobalt transition-colors">About</a>
+        </nav>
+
+        <!-- Right CTA + Mobile Menu Button -->
+        <div class="flex items-center gap-3">
+          <a
+            href="https://www.linkedin.com/in/jonbarnesgeology/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-surface border border-hairline text-ink hover:border-cobalt hover:text-cobalt shadow-sm transition-all"
+          >
+            <svg class="w-4 h-4 text-cobalt" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+            </svg>
+            <span>LinkedIn</span>
+          </a>
+
+          <!-- Mobile Hamburger -->
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            class="md:hidden p-2 rounded-lg border border-hairline bg-surface text-muted hover:text-ink"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobile-menu" class="hidden md:hidden pb-4 pt-2 border-t border-hairline">
+        <div class="flex flex-col space-y-2 text-sm font-medium text-muted">
+          <a href="#thesis" class="mobile-nav-link px-2 py-2 rounded-lg hover:bg-surface hover:text-cobalt">Thesis</a>
+          <a href="#stack" class="mobile-nav-link px-2 py-2 rounded-lg hover:bg-surface hover:text-cobalt">Stack</a>
+          <a href="#pipeline" class="mobile-nav-link px-2 py-2 rounded-lg hover:bg-surface hover:text-cobalt">Pipeline</a>
+          <a href="#papers" class="mobile-nav-link px-2 py-2 rounded-lg hover:bg-surface hover:text-cobalt">Paper Log</a>
+          <a href="#integrity" class="mobile-nav-link px-2 py-2 rounded-lg hover:bg-surface hover:text-cobalt">Integrity</a>
+          <a href="#about" class="mobile-nav-link px-2 py-2 rounded-lg hover:bg-surface hover:text-cobalt">About</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ===================================================================== -->
+    <!-- 2. HERO SECTION                                                       -->
+    <!-- ===================================================================== -->
+    <section class="relative overflow-hidden border-b border-hairline">
+      <div class="absolute inset-0 geo-grid-bg opacity-45 pointer-events-none" aria-hidden="true"></div>
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-14 sm:pt-24 sm:pb-20">
+        <div class="max-w-3xl">
+          <!-- Eyebrow Pill -->
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface border border-hairline shadow-sm mb-6">
+            <span class="w-2 h-2 rounded-full bg-tealgeo"></span>
+            <span class="font-mono text-[11px] sm:text-xs font-medium tracking-wider uppercase text-muted">
+              Open Science Experiment · Pacific Northwest Geoscience
+            </span>
+          </div>
+
+          <!-- Main Headline -->
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.5rem] font-semibold tracking-tight text-ink leading-[1.1] mb-6">
+            A Reproducible Geoscience Paper a Day.
+          </h1>
+
+          <!-- Subheadline -->
+          <p class="text-base sm:text-lg text-muted leading-relaxed max-w-2xl mb-8">
+            Exploring how domain geology, Python scientific computing, <strong class="font-semibold text-ink">OpenAI GPT-6.3 Astra</strong>, and <strong class="font-semibold text-ink">aiXiv’s</strong> multi-agent peer-review ecosystem can compress the path from raw public data to auditable open preprints.
+          </p>
+
+          <!-- CTA Buttons -->
+          <div class="flex flex-wrap items-center gap-3.5 mb-12">
+            <a
+              href="#papers"
+              class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-cobalt text-white font-medium text-sm hover:bg-cobalt-dark shadow-sm transition-colors"
+            >
+              <span>Explore the Paper Log</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+              </svg>
+            </a>
+            <a
+              href="#pipeline"
+              class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-surface border border-hairline text-ink font-medium text-sm hover:border-cobalt hover:text-cobalt shadow-sm transition-colors"
+            >
+              <span>Read the Daily Workflow</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Compact Live-Computed Metric Strip -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 pt-6 border-t border-hairline/80">
+          <div class="bg-surface rounded-xl border border-hairline p-4 shadow-sm">
+            <p class="font-mono text-xs uppercase tracking-wider text-muted mb-1">Projects in Queue</p>
+            <p id="stat-total-papers" class="font-serif text-2xl sm:text-3xl font-semibold text-ink">—</p>
+          </div>
+          <div class="bg-surface rounded-xl border border-hairline p-4 shadow-sm">
+            <p class="font-mono text-xs uppercase tracking-wider text-muted mb-1">Focus Domains</p>
+            <p id="stat-domains" class="font-serif text-2xl sm:text-3xl font-semibold text-tealgeo">—</p>
+          </div>
+          <div class="bg-surface rounded-xl border border-hairline p-4 shadow-sm">
+            <p class="font-mono text-xs uppercase tracking-wider text-muted mb-1">Review Venue</p>
+            <p class="font-serif text-2xl sm:text-3xl font-semibold text-cobalt">aiXiv</p>
+          </div>
+          <div class="bg-surface rounded-xl border border-hairline p-4 shadow-sm">
+            <p class="font-mono text-xs uppercase tracking-wider text-muted mb-1">Open Source</p>
+            <p class="font-serif text-2xl sm:text-3xl font-semibold text-ambergeo">100% MIT / CC-BY</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. THE THESIS ("Why a Paper a Day?")                                  -->
+    <!-- ===================================================================== -->
+    <section id="thesis" class="py-16 sm:py-20 border-b border-hairline">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-10">
+          <p class="font-mono text-xs uppercase tracking-wider text-cobalt font-semibold mb-2">01 · The Thesis</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ink tracking-tight">
+            Why a Paper a Day?
+          </h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6 lg:gap-8">
+          <!-- Column 1: Traditional Bottleneck -->
+          <div class="bg-surface rounded-2xl border border-hairline p-6 sm:p-8 shadow-sm">
+            <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-ambergeo/10 text-ambergeo font-mono text-xs font-medium mb-4">
+              The 18-Month Publishing Bottleneck
+            </div>
+            <h3 class="font-serif text-xl font-semibold text-ink mb-3">
+              Public data sits idle while regional questions wait
+            </h3>
+            <p class="text-sm sm:text-base text-muted leading-relaxed mb-4">
+              In traditional Earth science publishing, moving from a well-posed regional hypothesis to a peer-reviewed manuscript often takes 12 to 24 months. Meanwhile, massive public archives—well hydrographs, InSAR deformation time series, gravity-magnetotelluric surveys, and thin-section imagery—remain under-synthesized for local water, energy, and hazard decisions.
+            </p>
+            <p class="text-sm sm:text-base text-muted leading-relaxed">
+              Independent researchers and applied geologists rarely have the institutional bandwidth to write boilerplate scripts, format LaTeX, and navigate multi-round paywalled review cycles for every empirical question worth testing.
+            </p>
+          </div>
+
+          <!-- Column 2: Compute-First Independent Inquiry -->
+          <div class="bg-surface rounded-2xl border border-hairline p-6 sm:p-8 shadow-sm">
+            <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-tealgeo/10 text-tealgeo font-mono text-xs font-medium mb-4">
+              Compute-First, Empirical Inquiry
+            </div>
+            <h3 class="font-serif text-xl font-semibold text-ink mb-3">
+              Not mass-generated AI prose—auditable code &amp; data
+            </h3>
+            <p class="text-sm sm:text-base text-muted leading-relaxed mb-4">
+              The goal of this initiative is explicitly <strong class="text-ink font-semibold">not</strong> to flood preprints with unverified “AI slop.” Instead, it treats frontier AI as a tireless scientific computing collaborator: writing reproducible Python models, running sensitivity analyses, and stress-testing boundary conditions before a single paragraph of prose is drafted.
+            </p>
+            <p class="text-sm sm:text-base text-muted leading-relaxed">
+              Every study is anchored in real, public regional datasets—including <span class="font-mono text-xs bg-alabaster px-1.5 py-0.5 rounded border border-hairline text-ink">DOGAMI</span>, <span class="font-mono text-xs bg-alabaster px-1.5 py-0.5 rounded border border-hairline text-ink">USGS</span>, <span class="font-mono text-xs bg-alabaster px-1.5 py-0.5 rounded border border-hairline text-ink">OWRD</span>, <span class="font-mono text-xs bg-alabaster px-1.5 py-0.5 rounded border border-hairline text-ink">OpenET</span>, <span class="font-mono text-xs bg-alabaster px-1.5 py-0.5 rounded border border-hairline text-ink">Sentinel-1 InSAR</span>, and <span class="font-mono text-xs bg-alabaster px-1.5 py-0.5 rounded border border-hairline text-ink">SEM thin-section cubes</span>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. THE STACK (GPT-6.3 Astra + aiXiv)                                  -->
+    <!-- ===================================================================== -->
+    <section id="stack" class="py-16 sm:py-20 border-b border-hairline bg-surface/50">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-10">
+          <p class="font-mono text-xs uppercase tracking-wider text-cobalt font-semibold mb-2">02 · The Stack</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ink tracking-tight">
+            Human Domain Framing Meets Autonomous Compute &amp; Review
+          </h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6 lg:gap-8">
+          <!-- Card 1: GPT-6.3 Astra -->
+          <article class="bg-surface rounded-2xl border border-hairline p-6 sm:p-8 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-5">
+                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cobalt/10 text-cobalt font-mono text-xs font-semibold">
+                  Compute &amp; Synthesis Engine
+                </span>
+                <span class="font-mono text-xs text-muted">Dec 2026 Flagship</span>
+              </div>
+              <h3 class="font-serif text-2xl font-semibold text-ink mb-3">
+                OpenAI GPT-6.3 Astra
+              </h3>
+              <p class="text-sm sm:text-base text-muted leading-relaxed mb-6">
+                OpenAI’s December 2026 flagship scientific reasoning model serves as the primary computational workbench—enabling end-to-end Python physics, geostatistical modeling, and automated figure verification before drafting manuscript text.
+              </p>
+
+              <ul class="space-y-3 text-sm text-muted mb-6">
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1 w-1.5 h-1.5 rounded-full bg-cobalt shrink-0"></span>
+                  <span><strong class="text-ink font-medium">Persistent Mode:</strong> Sustains multi-hour autonomous coding, debugging, and numerical verification loops without losing context.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1 w-1.5 h-1.5 rounded-full bg-cobalt shrink-0"></span>
+                  <span><strong class="text-ink font-medium">Terminal-Bench-Science Strength:</strong> High reliability on end-to-end scientific computing pipelines, spatial data wrangling, and inversion scripts.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1 w-1.5 h-1.5 rounded-full bg-cobalt shrink-0"></span>
+                  <span><strong class="text-ink font-medium">Token-Efficient Execution:</strong> Runs full Monte Carlo, Sobol sensitivity, and PINN surrogate experiments locally or in sandboxes before prose synthesis.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="pt-4 border-t border-hairline flex items-center justify-between text-xs font-mono text-muted">
+              <span>Role: Code-First Modeling &amp; Critique</span>
+              <span class="text-cobalt font-medium">Python · SciPy · PyTorch</span>
+            </div>
+          </article>
+
+          <!-- Card 2: aiXiv -->
+          <article class="bg-surface rounded-2xl border border-hairline p-6 sm:p-8 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-5">
+                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-tealgeo/10 text-tealgeo font-mono text-xs font-semibold">
+                  Multi-Agent Peer Review &amp; Preprints
+                </span>
+                <span class="font-mono text-xs text-muted">Open Access</span>
+              </div>
+              <h3 class="font-serif text-2xl font-semibold text-ink mb-3">
+                aiXiv
+              </h3>
+              <p class="text-sm sm:text-base text-muted leading-relaxed mb-6">
+                An open-access preprint archive purpose-built for human-AI collaborative science. Rather than rubber-stamping submissions, aiXiv subjects manuscripts to structured, literature-grounded multi-agent peer review.
+              </p>
+
+              <ul class="space-y-3 text-sm text-muted mb-6">
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1 w-1.5 h-1.5 rounded-full bg-tealgeo shrink-0"></span>
+                  <span><strong class="text-ink font-medium">RAG-Grounded Review Modes:</strong> Direct, Meta, and Pairwise review agents cross-check citations and claims against Semantic Scholar.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1 w-1.5 h-1.5 rounded-full bg-tealgeo shrink-0"></span>
+                  <span><strong class="text-ink font-medium">Integrity &amp; Acceptance Gates:</strong> Automated prompt-injection screening paired with a strict 3-of-5 reviewer acceptance threshold.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1 w-1.5 h-1.5 rounded-full bg-tealgeo shrink-0"></span>
+                  <span><strong class="text-ink font-medium">Persistent Archival:</strong> Accepted preprints receive persistent DOIs alongside transparent, auditable review histories.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="pt-4 border-t border-hairline flex items-center justify-between">
+              <span class="text-xs font-mono text-muted">Role: Verification &amp; Archival</span>
+              <a
+                href="https://aixiv.science/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-tealgeo hover:underline"
+              >
+                <span>Visit aixiv.science</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 3h7v7m0-7L10 14" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 5v14h14" />
+                </svg>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. INTERACTIVE 5-STAGE DAILY WORKFLOW                                 -->
+    <!-- ===================================================================== -->
+    <section id="pipeline" class="py-16 sm:py-20 border-b border-hairline">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-10">
+          <p class="font-mono text-xs uppercase tracking-wider text-cobalt font-semibold mb-2">03 · Daily Pipeline</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ink tracking-tight mb-3">
+            From Public Data to Preprint
+          </h2>
+          <p class="text-sm sm:text-base text-muted">
+            Select any stage below to inspect the inputs, computational tools, and verification gates required before advancing.
+          </p>
+        </div>
+
+        <!-- Stage Selector Tabs -->
+        <div id="pipeline-tabs" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 mb-6" role="tablist" aria-label="5-Stage Daily Workflow">
+          <!-- Populated dynamically via JS for clean state sync -->
+        </div>
+
+        <!-- Live Stage Detail Panel -->
+        <div id="pipeline-detail" class="bg-surface rounded-2xl border border-hairline p-6 sm:p-8 shadow-sm">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6. INTERACTIVE PAPER-A-DAY LOG                                        -->
+    <!-- ===================================================================== -->
+    <section id="papers" class="py-16 sm:py-20 border-b border-hairline bg-surface/50">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+          <div class="max-w-2xl">
+            <p class="font-mono text-xs uppercase tracking-wider text-cobalt font-semibold mb-2">04 · Research Catalog</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ink tracking-tight mb-2">
+              Paper-a-Day Log
+            </h2>
+            <p class="text-sm sm:text-base text-muted">
+              Transparent tracking from initial concept and code preparation through aiXiv submission. Click any entry for scope, methods, datasets, and BibTeX.
+            </p>
+          </div>
+
+          <!-- Search Input -->
+          <div class="w-full md:w-72">
+            <label for="paper-search" class="sr-only">Search papers</label>
+            <div class="relative">
+              <svg class="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <path stroke-linecap="round" d="M21 21l-4.35-4.35" />
+              </svg>
+              <input
+                id="paper-search"
+                type="text"
+                placeholder="Search title, tag, basin..."
+                class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-surface border border-hairline text-sm text-ink placeholder:text-muted/70 focus:border-cobalt focus:outline-none"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Topic Filter Pills -->
+        <div id="topic-filters" class="flex flex-wrap items-center gap-2 mb-8" role="group" aria-label="Filter papers by topic">
+          <!-- Populated dynamically via JS -->
+        </div>
+
+        <!-- Paper Cards Grid -->
+        <div id="paper-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Populated dynamically via JS -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="paper-empty" class="hidden text-center py-12 bg-surface rounded-2xl border border-hairline">
+          <p class="font-serif text-lg text-ink mb-1">No matching entries found</p>
+          <p class="text-sm text-muted">Try clearing your search query or selecting a different topic filter.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 7. SCIENTIFIC INTEGRITY & GUARDRAILS                                  -->
+    <!-- ===================================================================== -->
+    <section id="integrity" class="py-16 sm:py-20 border-b border-hairline">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-10">
+          <p class="font-mono text-xs uppercase tracking-wider text-cobalt font-semibold mb-2">05 · Guardrails</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ink tracking-tight mb-3">
+            Scientific Integrity &amp; Reproducibility Rules
+          </h2>
+          <p class="text-sm sm:text-base text-muted">
+            Speed without verification is noise. Every manuscript in this initiative adheres to four non-negotiable operating standards.
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Guardrail 1 -->
+          <div class="bg-surface rounded-2xl border border-hairline p-6 shadow-sm">
+            <div class="w-9 h-9 rounded-lg bg-cobalt/10 text-cobalt font-mono text-xs font-bold flex items-center justify-center mb-4">01</div>
+            <h3 class="font-serif text-lg font-semibold text-ink mb-2">Compute-First, Prose-Second</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Every figure, table, and reported metric is generated directly by reproducible Python scripts—never hallucinated or manually transcribed into prose.
+            </p>
+          </div>
+
+          <!-- Guardrail 2 -->
+          <div class="bg-surface rounded-2xl border border-hairline p-6 shadow-sm">
+            <div class="w-9 h-9 rounded-lg bg-tealgeo/10 text-tealgeo font-mono text-xs font-bold flex items-center justify-center mb-4">02</div>
+            <h3 class="font-serif text-lg font-semibold text-ink mb-2">Raw Empirical Data Only</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Analyses are grounded in verifiable public geological and environmental archives (USGS, DOGAMI, OWRD, OpenET, Sentinel-1) with no synthetic gap-filling presented as observation.
+            </p>
+          </div>
+
+          <!-- Guardrail 3 -->
+          <div class="bg-surface rounded-2xl border border-hairline p-6 shadow-sm">
+            <div class="w-9 h-9 rounded-lg bg-ambergeo/10 text-ambergeo font-mono text-xs font-bold flex items-center justify-center mb-4">03</div>
+            <h3 class="font-serif text-lg font-semibold text-ink mb-2">Explicit AI Provenance</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Each preprint includes a transparent contribution statement separating human geological framing and QA from GPT-6.3 Astra code execution and drafting.
+            </p>
+          </div>
+
+          <!-- Guardrail 4 -->
+          <div class="bg-surface rounded-2xl border border-hairline p-6 shadow-sm">
+            <div class="w-9 h-9 rounded-lg bg-ink/10 text-ink font-mono text-xs font-bold flex items-center justify-center mb-4">04</div>
+            <h3 class="font-serif text-lg font-semibold text-ink mb-2">Open Code &amp; Open Review</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Executable notebooks and scripts are published to GitHub under MIT/CC-BY licenses alongside auditable aiXiv multi-agent review logs.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 8. ABOUT THE AUTHOR (Jonathan Barnes, M.S.)                           -->
+    <!-- ===================================================================== -->
+    <section id="about" class="py-16 sm:py-20 bg-surface/50">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-surface rounded-2xl border border-hairline p-6 sm:p-10 shadow-sm">
+          <div class="grid lg:grid-cols-12 gap-8 items-start">
+            <!-- Left Bio Column -->
+            <div class="lg:col-span-7">
+              <p class="font-mono text-xs uppercase tracking-wider text-cobalt font-semibold mb-2">06 · About the Researcher</p>
+              <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ink tracking-tight mb-2">
+                Jonathan Barnes, M.S.
+              </h2>
+              <p class="font-mono text-xs sm:text-sm text-tealgeo font-medium mb-5">
+                Geologist · Data Analyst · Independent Researcher · Willamette Valley, Oregon
+              </p>
+
+              <p class="text-sm sm:text-base text-muted leading-relaxed mb-4">
+                Jonathan combines field and laboratory geology with Python scientific computing, GIS, and statistical modeling to study Pacific Northwest hydrogeology, geothermal systems, basalt carbon mineralization, and automated petrography.
+              </p>
+              <p class="text-sm sm:text-base text-muted leading-relaxed mb-6">
+                He is a <strong class="text-ink font-medium">3× Google Summer of Code Open-Source Developer</strong> (Portland State University, 2013–2015), where he created open-source Python tools for SEM thin-section mapping (<span class="font-mono text-xs">gisforsem</span>). His applied experience also includes serving as a <strong class="text-ink font-medium">U.S. Forest Service GIS &amp; Forestry Intern</strong> and contributing volunteer GIS and data analysis for the <strong class="text-ink font-medium">Bird Alliance of Oregon</strong> and the <strong class="text-ink font-medium">Oregon Zoo</strong>.
+              </p>
+
+              <!-- Direct Link Buttons -->
+              <div class="flex flex-wrap gap-2.5">
+                <a
+                  href="https://www.linkedin.com/in/jonbarnesgeology/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-cobalt text-white text-sm font-medium hover:bg-cobalt-dark transition-colors"
+                >
+                  <span>LinkedIn</span>
+                </a>
+                <a
+                  href="https://github.com/gisforsem"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-alabaster border border-hairline text-ink text-sm font-medium hover:border-cobalt hover:text-cobalt transition-colors"
+                >
+                  <span>GitHub (@gisforsem)</span>
+                </a>
+                <a
+                  href="https://jbanalyst.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-alabaster border border-hairline text-ink text-sm font-medium hover:border-cobalt hover:text-cobalt transition-colors"
+                >
+                  <span>Portfolio (jbanalyst.com)</span>
+                </a>
+                <a
+                  href="https://aixiv.science/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-alabaster border border-hairline text-tealgeo text-sm font-medium hover:border-tealgeo transition-colors"
+                >
+                  <span>aiXiv Platform</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Right Credentials Column -->
+            <div class="lg:col-span-5 bg-alabaster rounded-xl border border-hairline p-5 sm:p-6">
+              <h3 class="font-mono text-xs uppercase tracking-wider text-muted font-semibold mb-4">
+                Academic Credentials
+              </h3>
+              <ul class="space-y-4">
+                <li class="border-l-2 border-cobalt pl-3.5">
+                  <p class="text-sm font-semibold text-ink">M.S. in Data Analytics</p>
+                  <p class="text-xs text-muted">Data Science Specialization (In Progress) · Western Governors University</p>
+                </li>
+                <li class="border-l-2 border-tealgeo pl-3.5">
+                  <p class="text-sm font-semibold text-ink">M.S. in Geology</p>
+                  <p class="text-xs text-muted">Portland State University · 2020</p>
+                </li>
+                <li class="border-l-2 border-hairline pl-3.5">
+                  <p class="text-sm font-semibold text-ink">B.S. in Geology</p>
+                  <p class="text-xs text-muted">Portland State University · 2015</p>
+                </li>
+                <li class="border-l-2 border-hairline pl-3.5">
+                  <p class="text-sm font-semibold text-ink">B.S. in Economics</p>
+                  <p class="text-xs text-muted">Oregon State University · 2009</p>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 9. FOOTER                                                             -->
+  <!-- ===================================================================== -->
+  <footer class="border-t border-hairline bg-alabaster py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-muted">
+      <p class="font-mono text-center sm:text-left">
+        Published at <span class="text-ink font-medium">gisforsem.github.io</span> · Open Science under CC-BY 4.0 &amp; MIT
+      </p>
+      <div class="flex items-center gap-5">
+        <a href="#thesis" class="hover:text-cobalt transition-colors">Thesis</a>
+        <a href="#pipeline" class="hover:text-cobalt transition-colors">Pipeline</a>
+        <a href="#papers" class="hover:text-cobalt transition-colors">Paper Log</a>
+        <a href="#top" class="inline-flex items-center gap-1 font-mono text-cobalt hover:underline">
+          <span>Top</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- SLIDE-OVER MODAL FOR PAPER DETAILS                                    -->
+  <!-- ===================================================================== -->
+  <div id="paper-modal" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <!-- Backdrop -->
+    <div id="modal-backdrop" class="drawer-backdrop fixed inset-0 bg-ink/40 backdrop-blur-xs opacity-0"></div>
+
+    <!-- Drawer Panel -->
+    <div class="fixed inset-y-0 right-0 max-w-full flex pl-6 sm:pl-12">
+      <div id="modal-panel" class="drawer-panel translate-x-full w-screen max-w-xl bg-surface shadow-2xl border-l border-hairline flex flex-col h-full">
+        <!-- Modal Header -->
+        <div class="px-6 py-5 border-b border-hairline flex items-start justify-between gap-4 bg-alabaster/70">
+          <div>
+            <div id="modal-meta" class="flex flex-wrap items-center gap-2 mb-2"></div>
+            <h3 id="modal-title" class="font-serif text-xl sm:text-2xl font-semibold text-ink leading-snug"></h3>
+          </div>
+          <button
+            id="modal-close"
+            type="button"
+            class="p-2 rounded-lg text-muted hover:text-ink hover:bg-surface border border-transparent hover:border-hairline transition-colors"
+            aria-label="Close paper details"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Modal Body -->
+        <div id="modal-body" class="flex-1 overflow-y-auto px-6 py-6 space-y-6 text-sm text-muted">
+          <!-- Populated dynamically via JS -->
+        </div>
+
+        <!-- Modal Footer -->
+        <div class="px-6 py-4 border-t border-hairline bg-alabaster/70 flex flex-wrap items-center justify-between gap-3">
+          <div id="modal-links" class="flex items-center gap-2.5"></div>
+          <button
+            id="copy-bibtex-btn"
+            type="button"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-cobalt text-white text-xs sm:text-sm font-medium hover:bg-cobalt-dark transition-colors"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </svg>
+            <span>Copy BibTeX</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification (Replaces alert()) -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200 bg-ink text-white text-xs sm:text-sm font-mono px-4 py-2.5 rounded-xl shadow-lg border border-white/10"
+  >
+    Copied to clipboard
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION DATA & INTERACTIVE SCRIPT                                 -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * =========================================================================
+     * PAPER-A-DAY CATALOG (EASY-TO-EDIT JSON ARRAY)
+     * -------------------------------------------------------------------------
+     * To add a new daily paper:
+     * 1. Copy one object below and paste it at the top or bottom of `PAPERS`.
+     * 2. Update `day`, `status`, `topic`, `title`, `summary`, `methods`,
+     *    `datasets`, `tags`, `githubUrl`, `aixivUrl`, and `bibtexKey`.
+     * 3. Commit and push index.html to gisforsem.github.io!
+     * =========================================================================
+     */
+    const PAPERS = [
+      {
+        id: 'day-00',
+        day: 'Day 00',
+        status: 'Code & Manuscript Prep',
+        statusTone: 'cobalt', // cobalt | teal | amber
+        topic: 'Automated Petrography',
+        title: 'GIS for SEM: Automated Mineral Grain Boundary Segmentation in Thin Sections',
+        summary:
+          'Revisiting open-source Python workflows combining K-Means clustering, PCA, and spatial differentiation on SEM/BSE/EDS data cubes to automate mineral phase mapping and grain boundary extraction in petrographic thin sections.',
+        methods: [
+          'Unsupervised K-Means clustering and Principal Component Analysis (PCA) across multi-channel BSE/EDS elemental raster stacks',
+          'Spatial gradient differentiation and morphological filtering for automated grain boundary vectorization',
+          'Reproducible Python + GDAL/scikit-learn pipeline benchmarked against manual point-counting',
+        ],
+        datasets: [
+          'Multi-channel SEM Backscattered Electron (BSE) & Energy-Dispersive X-ray Spectroscopy (EDS) thin-section cubes',
+          'Historical Portland State University GSoC (gisforsem) open petrography test suites',
+        ],
+        tags: ['Python', 'SEM/EDS', 'K-Means', 'GIS'],
+        githubUrl: 'https://github.com/gisforsem',
+        aixivUrl: '', // Leave empty until submitted to aiXiv
+        bibtexKey: 'barnes2026gisforsem',
+        year: '2026',
+      },
+      {
+        id: 'day-01',
+        day: 'Day 01',
+        status: 'In Pipeline',
+        statusTone: 'teal',
+        topic: 'Geothermal & Carbon',
+        title: 'Superhot Rock Geothermal Power for Data Centers at Newberry Volcano',
+        summary:
+          'Integrating magnetotelluric-gravity Gramian structural coupling, EGS InSAR/microseismicity constraints, and pure-Python Saltelli Sobol sensitivity analysis to benchmark firm geothermal baseload power against natural gas and nuclear.',
+        methods: [
+          'Joint magnetotelluric (MT) and gravity Gramian structural coupling to constrain deep heat-source geometry',
+          'EGS stimulation constraints derived from Sentinel-1 InSAR deformation and public microseismicity catalogs',
+          'Pure-Python Saltelli Sobol global sensitivity analysis for LCOE and capacity-factor benchmarking',
+        ],
+        datasets: [
+          'USGS / DOGAMI Newberry Volcano MT & gravity geophysical archives',
+          'Public Newberry EGS microseismicity & Sentinel-1 InSAR time series',
+          'EIA / NREL benchmark cost parameters for natural gas and nuclear baseload',
+        ],
+        tags: ['Geothermal', 'Sobol Sensitivity', 'MT-Gravity', 'InSAR'],
+        githubUrl: 'https://github.com/gisforsem',
+        aixivUrl: '',
+        bibtexKey: 'barnes2026newberry',
+        year: '2026',
+      },
+      {
+        id: 'day-02',
+        day: 'Day 02',
+        status: 'In Pipeline',
+        statusTone: 'teal',
+        topic: 'Geothermal & Carbon',
+        title: 'Wireline-Constrained PINN Surrogate Modeling of Basalt CO₂ Mineralization',
+        summary:
+          'Extending PNNL’s Wallula Basalt Pilot to North-Central Oregon using physics-informed neural networks (PINNs) and Bayesian/PEST parameter estimation constrained by regional wireline well logs.',
+        methods: [
+          'Physics-Informed Neural Network (PINN) surrogate approximating reactive transport and carbonate mineralization kinetics',
+          'Bayesian inversion and PEST-style regularized parameter estimation conditioned on basalt flow-top porosity/permeability',
+          'Uncertainty quantification for plume migration and mineralization timescales across Columbia River Basalt interflows',
+        ],
+        datasets: [
+          'PNNL Wallula Basalt Pilot public injection, monitoring, and core characterization data',
+          'DOGAMI / USGS regional wireline geophysical logs in North-Central Oregon',
+        ],
+        tags: ['Columbia River Basalt', 'PINNs', 'Bayesian Inversion', 'CO₂ Storage'],
+        githubUrl: 'https://github.com/gisforsem',
+        aixivUrl: '',
+        bibtexKey: 'barnes2026basaltco2',
+        year: '2026',
+      },
+      {
+        id: 'day-03',
+        day: 'Day 03',
+        status: 'In Pipeline',
+        statusTone: 'teal',
+        topic: 'Hydrogeology',
+        title: 'Winter Managed Aquifer Recharge (MAR) Setback Distances in Eastern Oregon',
+        summary:
+          'Evaluating Walla Walla and Umatilla Basin basalt recharge via OpenET consumptive-use layers, 4D ERT plume tracking, Glover-Balmer stream-depletion convolution, and Monte Carlo residence-time modeling.',
+        methods: [
+          'Glover-Balmer analytical convolution for stream-aquifer interaction and winter high-flow capture',
+          'Monte Carlo residence-time and hydraulic-diffusivity sensitivity modeling for regulatory setback distances',
+          'Integration of 4D Electrical Resistivity Tomography (ERT) plume geometry with OpenET basin water-balance estimates',
+        ],
+        datasets: [
+          'OpenET ensemble evapotranspiration datasets (Walla Walla & Umatilla Basins)',
+          'OWRD groundwater level & surface-water gage records',
+          'Published 4D ERT basalt recharge monitoring profiles',
+        ],
+        tags: ['Hydrogeology', 'OpenET', 'Monte Carlo', 'Oregon'],
+        githubUrl: 'https://github.com/gisforsem',
+        aixivUrl: '',
+        bibtexKey: 'barnes2026maroregon',
+        year: '2026',
+      },
+      {
+        id: 'day-04',
+        day: 'Day 04',
+        status: 'Concept',
+        statusTone: 'amber',
+        topic: 'Hydrogeology',
+        title: 'Harney Basin Groundwater Drawdown & Subsidence Synthesis',
+        summary:
+          'Combining public OWRD well hydrographs, OpenET consumptive-use estimates, and Sentinel-1 InSAR deformation trends to assess long-term aquifer storage loss and land subsidence in Oregon’s Harney Basin.',
+        methods: [
+          'Multi-decadal trend decomposition across OWRD observation well hydrographs',
+          'Spatial cross-correlation of OpenET agricultural consumptive use with Sentinel-1 InSAR vertical deformation',
+          'Aquifer storage-coefficient estimation and sustainability scenario bounds',
+        ],
+        datasets: [
+          'Oregon Water Resources Department (OWRD) Harney Basin groundwater level database',
+          'OpenET monthly/annual consumptive-use rasters',
+          'Sentinel-1 InSAR ground-deformation time series',
+        ],
+        tags: ['Harney Basin', 'Sentinel-1 InSAR', 'OWRD', 'Groundwater'],
+        githubUrl: 'https://github.com/gisforsem',
+        aixivUrl: '',
+        bibtexKey: 'barnes2026harney',
+        year: '2026',
+      },
+    ];
+
+    /**
+     * =========================================================================
+     * 5-STAGE DAILY WORKFLOW DATA
+     * =========================================================================
+     */
+    const WORKFLOW_STAGES = [
+      {
+        num: '01',
+        shortTitle: 'Hypothesis & Data',
+        title: '01 · Hypothesis & Raw Public Data',
+        summary:
+          'Scope a focused Pacific Northwest geoscience or environmental analytics question anchored exclusively in verifiable public datasets—never synthetic interpolation presented as observation.',
+        inputs: [
+          'Regional geological question with clear physical boundary conditions',
+          'Raw empirical archives (DOGAMI, USGS, OWRD, OpenET, Sentinel-1, SEM cubes)',
+        ],
+        tools: ['Human Domain Framing', 'QGIS / Python Data Ingestion', 'Metadata & CRS Audits'],
+        gate: 'Data provenance verified; raw files checksummed and reproducible via script.',
+      },
+      {
+        num: '02',
+        shortTitle: 'Compute-First',
+        title: '02 · Compute-First Modeling',
+        summary:
+          'Run GPT-6.3 Astra in a strict code-first phase (Persistent Mode) to execute Python simulations, spatial clustering, Sobol sensitivity analyses, or PINN surrogates and render colorblind-safe publication figures.',
+        inputs: [
+          'Cleaned empirical datasets and physical parameter bounds',
+          'Executable Python modeling specifications',
+        ],
+        tools: ['GPT-6.3 Astra (Persistent Mode)', 'SciPy / PyTorch / scikit-learn', 'Matplotlib (Okabe-Ito)'],
+        gate: 'All metrics, tables, and figures generated end-to-end from clean script execution with zero manual edits.',
+      },
+      {
+        num: '03',
+        shortTitle: 'Adversarial Test',
+        title: '03 · Adversarial Stress-Testing',
+        summary:
+          'Subject the computational results and draft claims to structured adversarial critique loops specifically targeting 5 major flaws and 10 minor flaws in boundary conditions, statistics, and geological interpretation.',
+        inputs: [
+          'Executed model outputs, residual diagnostics, and preliminary claims',
+          'Structured adversarial rubric (5 major / 10 minor flaw hunt)',
+        ],
+        tools: ['GPT-6.3 Astra Critique Loop', 'Unit & Conservation-Law Checks', 'Human Geological QA'],
+        gate: 'All major methodological flaws resolved in code; limitations explicitly documented.',
+      },
+      {
+        num: '04',
+        shortTitle: 'Manuscript & Code',
+        title: '04 · Manuscript & Reproducible Code Bundle',
+        summary:
+          'Assemble the LaTeX/PDF preprint directly from verified computational outputs, include explicit human-vs-AI provenance disclosures, and publish the executable code bundle to GitHub.',
+        inputs: [
+          'Verified figures, JSON/CSV metric summaries, and BibTeX references',
+          'AI contribution & reproducibility disclosure template',
+        ],
+        tools: ['LaTeX / Pandoc', 'GitHub (gisforsem)', 'MIT & CC-BY 4.0 Licensing'],
+        gate: 'Fresh-environment script execution reproduces every figure and table in the PDF.',
+      },
+      {
+        num: '05',
+        shortTitle: 'aiXiv Review',
+        title: '05 · aiXiv Review & Pairwise Revision',
+        summary:
+          'Submit the manuscript to aiXiv’s multi-agent peer-review ecosystem (Direct, Meta, and Pairwise modes backed by Semantic Scholar), pass prompt-injection screening, and iterate until meeting the 3-of-5 acceptance threshold.',
+        inputs: [
+          'Complete PDF preprint + public GitHub repository link',
+          'Multi-agent reviewer feedback and pairwise comparison scores',
+        ],
+        tools: ['aiXiv (aixiv.science)', 'Semantic Scholar RAG Checks', 'Persistent DOI Archival'],
+        gate: 'Accepted by ≥ 3 of 5 reviewers with persistent DOI and public review log.',
+      },
+    ];
+
+    // =========================================================================
+    // STATE & DOM REFERENCES
+    // =========================================================================
+    let activeStageIndex = 0;
+    let activeTopic = 'All';
+    let searchQuery = '';
+    let currentModalPaper = null;
+
+    const pipelineTabsEl = document.getElementById('pipeline-tabs');
+    const pipelineDetailEl = document.getElementById('pipeline-detail');
+    const topicFiltersEl = document.getElementById('topic-filters');
+    const paperGridEl = document.getElementById('paper-grid');
+    const paperEmptyEl = document.getElementById('paper-empty');
+    const paperSearchEl = document.getElementById('paper-search');
+
+    const modalEl = document.getElementById('paper-modal');
+    const modalBackdropEl = document.getElementById('modal-backdrop');
+    const modalPanelEl = document.getElementById('modal-panel');
+    const modalMetaEl = document.getElementById('modal-meta');
+    const modalTitleEl = document.getElementById('modal-title');
+    const modalBodyEl = document.getElementById('modal-body');
+    const modalLinksEl = document.getElementById('modal-links');
+    const modalCloseBtn = document.getElementById('modal-close');
+    const copyBibtexBtn = document.getElementById('copy-bibtex-btn');
+    const toastEl = document.getElementById('toast');
+
+    // =========================================================================
+    // HELPER: STATUS BADGE STYLING (OKABE-ITO SAFE)
+    // =========================================================================
+    function getStatusBadgeClasses(tone) {
+      if (tone === 'cobalt') return 'bg-cobalt/10 text-cobalt border-cobalt/20';
+      if (tone === 'teal') return 'bg-tealgeo/10 text-tealgeo border-tealgeo/20';
+      return 'bg-ambergeo/10 text-ambergeo border-ambergeo/20';
+    }
+
+    // =========================================================================
+    // 1. LIVE METRICS COMPUTATION
+    // =========================================================================
+    function renderMetrics() {
+      const totalEl = document.getElementById('stat-total-papers');
+      const domainsEl = document.getElementById('stat-domains');
+      const uniqueDomains = new Set(PAPERS.map((p) => p.topic));
+
+      if (totalEl) totalEl.textContent = `${PAPERS.length} Studies`;
+      if (domainsEl) domainsEl.textContent = `${uniqueDomains.size} Core Areas`;
+    }
+
+    // =========================================================================
+    // 2. INTERACTIVE 5-STAGE WORKFLOW
+    // =========================================================================
+    function renderPipeline() {
+      pipelineTabsEl.innerHTML = WORKFLOW_STAGES.map((stage, idx) => {
+        const isActive = idx === activeStageIndex;
+        return `
+          <button
+            type="button"
+            role="tab"
+            aria-selected="${isActive}"
+            data-stage-index="${idx}"
+            class="text-left p-3.5 rounded-xl border transition-all ${
+              isActive
+                ? 'bg-cobalt text-white border-cobalt shadow-sm'
+                : 'bg-surface text-ink border-hairline hover:border-cobalt/50'
+            }"
+          >
+            <div class="font-mono text-xs ${isActive ? 'text-white/80' : 'text-cobalt'} font-semibold mb-1">
+              STAGE ${stage.num}
+            </div>
+            <div class="text-sm font-semibold leading-tight">
+              ${stage.shortTitle}
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      const s = WORKFLOW_STAGES[activeStageIndex];
+      pipelineDetailEl.innerHTML = `
+        <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6">
+          <div class="lg:max-w-xl">
+            <span class="inline-block font-mono text-xs font-semibold uppercase tracking-wider text-cobalt bg-cobalt/10 px-2.5 py-1 rounded-md mb-3">
+              Stage ${s.num} of 05
+            </span>
+            <h3 class="font-serif text-2xl font-semibold text-ink mb-3">${s.title}</h3>
+            <p class="text-sm sm:text-base text-muted leading-relaxed mb-5">${s.summary}</p>
+            <div class="p-4 rounded-xl bg-tealgeo/5 border border-tealgeo/20">
+              <p class="font-mono text-xs uppercase tracking-wider text-tealgeo font-semibold mb-1">Verification Gate</p>
+              <p class="text-sm text-ink font-medium">${s.gate}</p>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 lg:grid-cols-1 gap-4 lg:w-80 shrink-0">
+            <div class="p-4 rounded-xl bg-alabaster border border-hairline">
+              <p class="font-mono text-xs uppercase tracking-wider text-muted font-semibold mb-2">Key Inputs</p>
+              <ul class="space-y-1.5 text-sm text-ink">
+                ${s.inputs.map((item) => `<li class="flex items-start gap-2"><span class="text-cobalt font-bold">·</span><span>${item}</span></li>`).join('')}
+              </ul>
+            </div>
+            <div class="p-4 rounded-xl bg-alabaster border border-hairline">
+              <p class="font-mono text-xs uppercase tracking-wider text-muted font-semibold mb-2">Primary Tools</p>
+              <div class="flex flex-wrap gap-1.5">
+                ${s.tools.map((tool) => `<span class="font-mono text-xs px-2 py-1 rounded-md bg-surface border border-hairline text-ink">${tool}</span>`).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      // Attach click handlers
+      pipelineTabsEl.querySelectorAll('button[data-stage-index]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeStageIndex = Number(btn.dataset.stageIndex);
+          renderPipeline();
+        });
+      });
+    }
+
+    // =========================================================================
+    // 3. PAPER-A-DAY LOG (FILTERING, SEARCH & CARDS)
+    // =========================================================================
+    function renderTopicFilters() {
+      const topics = ['All', 'Automated Petrography', 'Geothermal & Carbon', 'Hydrogeology'];
+      topicFiltersEl.innerHTML = topics
+        .map((topic) => {
+          const isActive = topic === activeTopic;
+          return `
+            <button
+              type="button"
+              data-topic="${topic}"
+              class="px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium border transition-colors ${
+                isActive
+                  ? 'bg-ink text-white border-ink'
+                  : 'bg-surface text-muted border-hairline hover:border-cobalt hover:text-cobalt'
+              }"
+            >
+              ${topic}
+            </button>
+          `;
+        })
+        .join('');
+
+      topicFiltersEl.querySelectorAll('button[data-topic]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeTopic = btn.dataset.topic;
+          renderTopicFilters();
+          renderPapers();
+        });
+      });
+    }
+
+    function renderPapers() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = PAPERS.filter((p) => {
+        const matchesTopic = activeTopic === 'All' || p.topic === activeTopic;
+        const matchesSearch =
+          !q ||
+          p.title.toLowerCase().includes(q) ||
+          p.summary.toLowerCase().includes(q) ||
+          p.topic.toLowerCase().includes(q) ||
+          p.tags.some((t) => t.toLowerCase().includes(q));
+        return matchesTopic && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        paperGridEl.innerHTML = '';
+        paperEmptyEl.classList.remove('hidden');
+        return;
+      }
+
+      paperEmptyEl.classList.add('hidden');
+      paperGridEl.innerHTML = filtered
+        .map((p) => {
+          const badgeClass = getStatusBadgeClasses(p.statusTone);
+          return `
+            <article
+              data-paper-id="${p.id}"
+              tabindex="0"
+              role="button"
+              aria-label="Open details for ${p.title}"
+              class="group bg-surface rounded-2xl border border-hairline p-6 shadow-sm hover:border-cobalt/60 hover:shadow-md transition-all cursor-pointer flex flex-col justify-between"
+            >
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <span class="font-mono text-xs font-semibold text-muted">${p.day}</span>
+                  <span class="font-mono text-[11px] font-medium px-2.5 py-0.5 rounded-full border ${badgeClass}">
+                    ${p.status}
+                  </span>
+                </div>
+
+                <p class="font-mono text-[11px] uppercase tracking-wider text-tealgeo font-semibold mb-1.5">
+                  ${p.topic}
+                </p>
+
+                <h3 class="font-serif text-lg sm:text-xl font-semibold text-ink group-hover:text-cobalt transition-colors leading-snug mb-3">
+                  ${p.title}
+                </h3>
+
+                <p class="text-sm text-muted leading-relaxed mb-5 line-clamp-3">
+                  ${p.summary}
+                </p>
+              </div>
+
+              <div>
+                <div class="flex flex-wrap gap-1.5 mb-4">
+                  ${p.tags
+                    .map(
+                      (tag) =>
+                        `<span class="font-mono text-[11px] px-2 py-0.5 rounded-md bg-alabaster border border-hairline text-muted">${tag}</span>`
+                    )
+                    .join('')}
+                </div>
+                <div class="pt-3 border-t border-hairline flex items-center justify-between text-xs font-medium text-cobalt">
+                  <span>Inspect scope &amp; BibTeX</span>
+                  <svg class="w-4 h-4 transform group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                  </svg>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+
+      // Attach click & keyboard handlers
+      paperGridEl.querySelectorAll('article[data-paper-id]').forEach((card) => {
+        const openHandler = () => {
+          const paper = PAPERS.find((item) => item.id === card.dataset.paperId);
+          if (paper) openModal(paper);
+        };
+        card.addEventListener('click', openHandler);
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openHandler();
+          }
+        });
+      });
+    }
+
+    // =========================================================================
+    // 4. SLIDE-OVER MODAL & BIBTEX COPY
+    // =========================================================================
+    function generateBibTeX(paper) {
+      const note = paper.aixivUrl
+        ? `aiXiv preprint (${paper.aixivUrl})`
+        : `Working manuscript (${paper.status}); code & scope at https://gisforsem.github.io`;
+      return `@misc{${paper.bibtexKey},
+  author       = {Barnes, Jonathan},
+  title        = {${paper.title}},
+  year         = {${paper.year}},
+  howpublished = {Paper-a-Day Open Geoscience Initiative (gisforsem.github.io)},
+  note         = {${note}}
+}`;
+    }
+
+    function openModal(paper) {
+      currentModalPaper = paper;
+      const badgeClass = getStatusBadgeClasses(paper.statusTone);
+
+      modalMetaEl.innerHTML = `
+        <span class="font-mono text-xs font-semibold text-muted">${paper.day}</span>
+        <span class="font-mono text-[11px] font-medium px-2.5 py-0.5 rounded-full border ${badgeClass}">${paper.status}</span>
+        <span class="font-mono text-[11px] uppercase tracking-wider text-tealgeo font-semibold">${paper.topic}</span>
+      `;
+      modalTitleEl.textContent = paper.title;
+
+      const bibtex = generateBibTeX(paper);
+
+      modalBodyEl.innerHTML = `
+        <div>
+          <h4 class="font-mono text-xs uppercase tracking-wider text-ink font-semibold mb-2">Abstract &amp; Scope</h4>
+          <p class="leading-relaxed text-muted">${paper.summary}</p>
+        </div>
+
+        <div>
+          <h4 class="font-mono text-xs uppercase tracking-wider text-ink font-semibold mb-2">Computational Methods</h4>
+          <ul class="space-y-2">
+            ${paper.methods
+              .map(
+                (m) =>
+                  `<li class="flex items-start gap-2"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-cobalt shrink-0"></span><span>${m}</span></li>`
+              )
+              .join('')}
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-mono text-xs uppercase tracking-wider text-ink font-semibold mb-2">Public Dataset Sources</h4>
+          <ul class="space-y-2">
+            ${paper.datasets
+              .map(
+                (d) =>
+                  `<li class="flex items-start gap-2"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-tealgeo shrink-0"></span><span>${d}</span></li>`
+              )
+              .join('')}
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-mono text-xs uppercase tracking-wider text-ink font-semibold mb-2">BibTeX Citation</h4>
+          <pre class="p-3.5 rounded-xl bg-alabaster border border-hairline font-mono text-xs text-ink overflow-x-auto leading-relaxed">${bibtex}</pre>
+        </div>
+      `;
+
+      const aixivBtn = paper.aixivUrl
+        ? `<a href="${paper.aixivUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-tealgeo/10 text-tealgeo text-xs font-mono font-semibold hover:bg-tealgeo/20 transition-colors">aiXiv Preprint ↗</a>`
+        : `<span class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-surface border border-hairline text-muted text-xs font-mono">aiXiv: Pending Submission</span>`;
+
+      modalLinksEl.innerHTML = `
+        <a href="${paper.githubUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-surface border border-hairline text-ink text-xs font-mono font-medium hover:border-cobalt hover:text-cobalt transition-colors">
+          GitHub ↗
+        </a>
+        ${aixivBtn}
+      `;
+
+      modalEl.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+
+      // Trigger CSS transition on next frame
+      requestAnimationFrame(() => {
+        modalBackdropEl.classList.remove('opacity-0');
+        modalPanelEl.classList.remove('translate-x-full');
+      });
+    }
+
+    function closeModal() {
+      modalBackdropEl.classList.add('opacity-0');
+      modalPanelEl.classList.add('translate-x-full');
+      document.body.style.overflow = '';
+      setTimeout(() => {
+        modalEl.classList.add('hidden');
+      }, 280);
+    }
+
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.remove('opacity-0', 'translate-y-2');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toastEl.classList.add('opacity-0', 'translate-y-2');
+      }, 2400);
+    }
+
+    function copyTextToClipboard(text) {
+      // Use execCommand('copy') for reliable iFrame & static hosting compatibility
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(textarea);
+        if (ok) {
+          showToast('BibTeX copied to clipboard');
+          return;
+        }
+      } catch (err) {
+        // Fallback handled below
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('BibTeX copied to clipboard'));
+      }
+    }
+
+    // =========================================================================
+    // EVENT LISTENERS & INITIALIZATION
+    // =========================================================================
+    paperSearchEl.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderPapers();
+    });
+
+    modalCloseBtn.addEventListener('click', closeModal);
+    modalBackdropEl.addEventListener('click', closeModal);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modalEl.classList.contains('hidden')) {
+        closeModal();
+      }
+    });
+
+    copyBibtexBtn.addEventListener('click', () => {
+      if (currentModalPaper) {
+        copyTextToClipboard(generateBibTeX(currentModalPaper));
+      }
+    });
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Initial Render
+    renderMetrics();
+    renderPipeline();
+    renderTopicFilters();
+    renderPapers();
+  </script>
 </body>
- 
 </html>
