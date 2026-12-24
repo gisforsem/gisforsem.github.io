@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Paper-a-Day | Open Science Initiative — Jonathan Barnes</title>
-  <meta name="description" content="Jonathan Barnes's Paper-a-Day open research initiative powered by ChatGPT Astra 6.3 and aiXiv. Featuring SARS-CoV-2 preprints on Zenodo and upcoming geology papers on the Black Range (NM) and Oregon." />
+  <title>Paper-a-Day | Open Geoscience Initiative — Jonathan Barnes</title>
+  <meta name="description" content="Jonathan Barnes's Paper-a-Day open geoscience research initiative powered by ChatGPT Astra 6.3 and aiXiv. Focused on the geology of the Black Range (New Mexico) and Oregon." />
 
   <!-- Editorial & Technical Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -544,11 +544,6 @@
       letter-spacing: 0.02em;
     }
 
-    .status-published {
-      background: var(--teal-soft);
-      color: var(--teal);
-    }
-
     .status-next {
       background: var(--cobalt-soft);
       color: var(--cobalt);
@@ -872,7 +867,7 @@
       </a>
       <nav class="nav-links" aria-label="Primary Navigation">
         <a href="#workflow">Workflow</a>
-        <a href="#papers">Research Log</a>
+        <a href="#papers">Geology Log</a>
         <a href="#stack">Stack &amp; Guardrails</a>
         <a href="#author">Author</a>
       </nav>
@@ -885,15 +880,15 @@
       <div class="container">
         <div class="eyebrow">
           <span class="eyebrow-dot"></span>
-          Open Science Initiative &middot; ChatGPT Astra 6.3 + aiXiv + Zenodo
+          Open Geoscience Initiative &middot; ChatGPT Astra 6.3 + aiXiv + Zenodo
         </div>
-        <h1>A Paper a Day:<br />Empirical Research at AI Speed</h1>
+        <h1>A Paper a Day:<br />Geology Research at AI Speed</h1>
         <p class="hero-sub">
-          An open, reproducible publishing experiment by Jonathan Barnes—pairing public empirical datasets, Python statistical pipelines, <strong>ChatGPT Astra 6.3</strong>, and <strong>aiXiv</strong> pairwise review. Starting with two published SARS-CoV-2 preprints on Zenodo, moving next into the geology of the Black Range in New Mexico, and expanding across Oregon geology.
+          An open, reproducible geology publishing experiment by Jonathan Barnes—pairing public geologic maps, LiDAR, and geospatial datasets with Python workflows, <strong>ChatGPT Astra 6.3</strong>, and <strong>aiXiv</strong> pairwise review. Launching with two studies on the Black Range in New Mexico and expanding across Oregon geology.
         </p>
 
         <div class="hero-ctas">
-          <a href="#papers" class="btn btn-primary">Explore the Research Log</a>
+          <a href="#papers" class="btn btn-primary">Explore the Geology Log</a>
           <a href="#workflow" class="btn btn-secondary">See the 5-Stage Pipeline</a>
         </div>
 
@@ -926,10 +921,6 @@
         <div class="stats-grid">
           <div class="stat-card">
             <div class="stat-value">2</div>
-            <div class="stat-label">Published on Zenodo (SARS-CoV-2)</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-value">2</div>
             <div class="stat-label">Up Next (Black Range, NM)</div>
           </div>
           <div class="stat-card">
@@ -938,7 +929,11 @@
           </div>
           <div class="stat-card">
             <div class="stat-value">100%</div>
-            <div class="stat-label">Open Empirical Data &amp; Code</div>
+            <div class="stat-label">Geology-Focused Track</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">Open</div>
+            <div class="stat-label">Public Data &amp; Code</div>
           </div>
         </div>
       </div>
@@ -950,17 +945,17 @@
         <div class="section-head">
           <div class="section-kicker">Methodology</div>
           <h2>The 5-Stage Paper-a-Day Pipeline</h2>
-          <p>Rapid output only matters if it stays grounded in real data. Every manuscript passes through five structured stages before it reaches Zenodo or aiXiv.</p>
+          <p>Rapid output only matters if it stays grounded in real geological records. Every manuscript passes through five structured stages before it reaches Zenodo or aiXiv.</p>
         </div>
 
         <div class="pipeline-tabs" role="tablist" aria-label="Pipeline Stages">
           <button class="pipeline-tab active" role="tab" aria-selected="true" data-stage="0">
             <div class="tab-num">STAGE 01</div>
-            <div class="tab-title">Public Empirical Data</div>
+            <div class="tab-title">Public Geologic Data</div>
           </button>
           <button class="pipeline-tab" role="tab" aria-selected="false" data-stage="1">
             <div class="tab-num">STAGE 02</div>
-            <div class="tab-title">Python Analysis &amp; Maps</div>
+            <div class="tab-title">Python &amp; GIS Analysis</div>
           </button>
           <button class="pipeline-tab" role="tab" aria-selected="false" data-stage="2">
             <div class="tab-num">STAGE 03</div>
@@ -986,19 +981,18 @@
     <section id="papers" class="section-alt">
       <div class="container">
         <div class="section-head">
-          <div class="section-kicker">Research Log</div>
-          <h2>Published Preprints &amp; Upcoming Queue</h2>
-          <p>Track the progression from two published SARS-CoV-2 preprints on Zenodo to the next two geology studies of the Black Range in New Mexico, followed by Oregon geology.</p>
+          <div class="section-kicker">Geology Log</div>
+          <h2>Upcoming Papers &amp; Regional Queue</h2>
+          <p>A dedicated geology-themed series starting with two studies on the Black Range in New Mexico, followed by Oregon geology.</p>
         </div>
 
         <div class="toolbar">
-          <div class="filter-chips" role="group" aria-label="Filter papers by track">
-            <button class="chip active" data-filter="all">All Papers (6)</button>
-            <button class="chip" data-filter="COVID-19">COVID-19 (2)</button>
+          <div class="filter-chips" role="group" aria-label="Filter papers by region">
+            <button class="chip active" data-filter="all">All Papers (4)</button>
             <button class="chip" data-filter="Black Range, NM">Black Range, NM (2)</button>
             <button class="chip" data-filter="Oregon Geology">Oregon Geology (2)</button>
           </div>
-          <input type="search" id="searchInput" class="search-input" placeholder="Search titles, topics, or IDs…" aria-label="Search papers" />
+          <input type="search" id="searchInput" class="search-input" placeholder="Search titles, regions, or topics…" aria-label="Search geology papers" />
         </div>
 
         <div class="papers-grid" id="papersGrid">
@@ -1013,18 +1007,18 @@
         <div class="section-head">
           <div class="section-kicker">Infrastructure &amp; Integrity</div>
           <h2>Tools &amp; Scientific Guardrails</h2>
-          <p>Explicit AI disclosure, reproducible code, and zero synthetic filler keep fast-turnaround preprints honest and auditable.</p>
+          <p>Explicit AI disclosure, reproducible GIS code, and zero synthetic filler keep fast-turnaround geoscience preprints honest and auditable.</p>
         </div>
 
         <div class="two-col">
           <div class="info-card">
             <h3>Core Stack</h3>
-            <p>Each study combines local Python compute with structured drafting and open preprint archives.</p>
+            <p>Each study combines local Python and GIS compute with structured drafting and open preprint archives.</p>
             <ul>
               <li><strong>ChatGPT Astra 6.3:</strong> Outline tightening, structured drafting, mathematical verification, and adversarial flaw reviews.</li>
               <li><strong>aiXiv (<a href="https://aixiv.science/" target="_blank" rel="noopener noreferrer">aixiv.science</a>):</strong> Open preprint indexing and pairwise evaluation for AI-assisted scientific manuscripts.</li>
               <li><strong>Zenodo:</strong> Permanent open-access DOI archiving for published preprints, figures, and reproducibility bundles.</li>
-              <li><strong>Python / GIS Stack:</strong> pandas, SciPy, scikit-learn, GeoPandas, rasterio, and colorblind-safe visualization workflows.</li>
+              <li><strong>Python / GIS Stack:</strong> pandas, SciPy, scikit-learn, GeoPandas, rasterio, and colorblind-safe map/chart workflows.</li>
             </ul>
           </div>
 
@@ -1032,9 +1026,9 @@
             <h3>Integrity Guardrails</h3>
             <p>Speed is never allowed to replace empirical verification.</p>
             <ul>
-              <li><strong>No Synthetic Filler:</strong> Real public datasets only—missing values stay explicitly flagged rather than interpolated silently.</li>
+              <li><strong>No Synthetic Filler:</strong> Real public datasets only—missing values and map gaps stay explicitly flagged rather than silently interpolated.</li>
               <li><strong>Transparent AI Disclosure:</strong> Every manuscript discloses AI assistance in drafting and review without listing AI as a co-author.</li>
-              <li><strong>Reproducible Artifacts:</strong> Versioned code, raw source links, and exact dataset IDs accompany every completed record.</li>
+              <li><strong>Reproducible Artifacts:</strong> Versioned code, raw source links, and exact quadrangle/dataset IDs accompany every completed record.</li>
               <li><strong>Placeholder Audits:</strong> Every draft passes a strict check against unverified citations, fabricated metrics, or unconfirmed coordinates.</li>
             </ul>
           </div>
@@ -1051,10 +1045,10 @@
             <h3>Jonathan Barnes</h3>
             <div class="author-role">M.S. Geology &middot; M.S. Data Analytics Candidate &middot; Open-Science Researcher</div>
             <p style="color: var(--text-muted); margin-bottom: 12px;">
-              Geologist and data analyst based in Oregon, focusing on quantitative geoscience, geospatial analysis, seismic sensing, and empirical public-health surveillance. Holds an M.S. and B.S. in Geology from Portland State University and a B.S. in Economics from Oregon State University, while pursuing an M.S. in Data Analytics at Western Governors University.
+              Geologist and data analyst based in Oregon, focusing on quantitative geoscience, geospatial analysis, igneous petrology, and seismic sensing. Holds an M.S. and B.S. in Geology from Portland State University and a B.S. in Economics from Oregon State University, while pursuing an M.S. in Data Analytics at Western Governors University.
             </p>
             <p style="color: var(--text-muted);">
-              The Paper-a-Day project tests how far an independent researcher can push rigorous, open-data science when modern AI tooling handles drafting friction and human judgment drives data selection and verification.
+              The Paper-a-Day project tests how far an independent researcher can push rigorous, open-data geology when modern AI tooling handles drafting friction and human judgment drives data selection and verification.
             </p>
           </div>
 
@@ -1095,7 +1089,7 @@
     <div class="container">
       <div class="footer-inner">
         <div>&copy; <span id="year"></span> Jonathan Barnes &middot; <strong>gisforsem.github.io</strong></div>
-        <div>Built for open, reproducible research with ChatGPT Astra 6.3 &amp; aiXiv.</div>
+        <div>Built for open, reproducible geoscience with ChatGPT Astra 6.3 &amp; aiXiv.</div>
       </div>
       <div class="footer-profiles">
         <a href="https://www.linkedin.com/in/jonbarnesgeology/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
@@ -1120,53 +1114,13 @@
 
   <script>
     /* =========================================================================
-       EASY-TO-UPDATE PAPER CATALOG
-       Add new objects to this array as each daily paper is published.
+       EASY-TO-UPDATE GEOLOGY PAPER CATALOG
+       Add new objects to this array as each daily geology paper is published.
        ========================================================================= */
     const PAPERS = [
       {
-        id: "zenodo-25586056",
-        slot: "Paper 01 · Published",
-        track: "COVID-19",
-        status: "Published on Zenodo",
-        statusClass: "status-published",
-        title: "SARS-CoV-2 Research Preprint (Zenodo Record 25586056)",
-        summary: "One of the first two published COVID-19 manuscripts in the Paper-a-Day initiative, archived openly on Zenodo for permanent citation and reproducibility.",
-        details: "Archived under Zenodo Record 25586056. Replace this summary with your exact preprint title and abstract whenever you want to highlight specific findings or figures on the homepage.",
-        tags: ["COVID-19", "SARS-CoV-2", "Zenodo"],
-        url: "https://zenodo.org/records/25586056",
-        linkLabel: "Open Zenodo Record ↗",
-        bibtex: `@misc{barnes2026_25586056,
-  author       = {Barnes, Jonathan},
-  title        = {SARS-CoV-2 Research Preprint (Zenodo Record 25586056)},
-  year         = {2026},
-  publisher    = {Zenodo},
-  url          = {https://zenodo.org/records/25586056}
-}`
-      },
-      {
-        id: "zenodo-25425736",
-        slot: "Paper 02 · Published",
-        track: "COVID-19",
-        status: "Published on Zenodo",
-        statusClass: "status-published",
-        title: "SARS-CoV-2 Research Preprint (Zenodo Record 25425736)",
-        summary: "Second published COVID-19 study in the Paper-a-Day initiative, archived on Zenodo with full open-access availability.",
-        details: "Archived under Zenodo Record 25425736. Update this entry with the exact manuscript title, dataset references, and key metrics as needed.",
-        tags: ["COVID-19", "SARS-CoV-2", "Zenodo"],
-        url: "https://zenodo.org/records/25425736",
-        linkLabel: "Open Zenodo Record ↗",
-        bibtex: `@misc{barnes2026_25425736,
-  author       = {Barnes, Jonathan},
-  title        = {SARS-CoV-2 Research Preprint (Zenodo Record 25425736)},
-  year         = {2026},
-  publisher    = {Zenodo},
-  url          = {https://zenodo.org/records/25425736}
-}`
-      },
-      {
         id: "black-range-01",
-        slot: "Paper 03 · Next Up",
+        slot: "Paper 01 · Next Up",
         track: "Black Range, NM",
         status: "Next Up",
         statusClass: "status-next",
@@ -1185,13 +1139,13 @@
       },
       {
         id: "black-range-02",
-        slot: "Paper 04 · Next Up",
+        slot: "Paper 02 · Next Up",
         track: "Black Range, NM",
         status: "Next Up",
         statusClass: "status-next",
         title: "Geology of the Black Range, New Mexico (Part II)",
         summary: "Second upcoming Black Range study extending the geological framework with structural interpretation, mineral/drainage context, and quantitative map auditing.",
-        details: "Planned follow-up study building directly on the provenance metadata and unit definitions established in Paper 03.",
+        details: "Planned follow-up study building directly on the provenance metadata and unit definitions established in Paper 01.",
         tags: ["Black Range", "New Mexico", "Structural Geology"],
         url: "",
         linkLabel: "Coming Soon",
@@ -1204,13 +1158,13 @@
       },
       {
         id: "oregon-geology-01",
-        slot: "Paper 05 · Queued",
+        slot: "Paper 03 · Queued",
         track: "Oregon Geology",
         status: "Planned",
         statusClass: "status-planned",
         title: "Geology of Oregon (Part I)",
         summary: "First queued Oregon geology manuscript following the two Black Range papers, leveraging open Pacific Northwest geologic and geospatial datasets.",
-        details: "Queued after the New Mexico Black Range pair. Potential directions include Columbia River Basalt Group mineralization/stratigraphy, Cascade volcanism, or Oregon hydrogeology.",
+        details: "Queued after the New Mexico Black Range pair. Potential directions include Columbia River Basalt Group stratigraphy, Cascade volcanism, or Oregon hydrogeology.",
         tags: ["Oregon", "Pacific Northwest", "Geology"],
         url: "",
         linkLabel: "Queued",
@@ -1223,13 +1177,13 @@
       },
       {
         id: "oregon-geology-02",
-        slot: "Paper 06 · Queued",
+        slot: "Paper 04 · Queued",
         track: "Oregon Geology",
         status: "Planned",
         statusClass: "status-planned",
         title: "Geology of Oregon (Part II)",
         summary: "Second queued Oregon geology study continuing the open-data geoscience series across regional basins, volcanic terrains, or LiDAR-derived landforms.",
-        details: "Queued after Paper 05 to deepen the Oregon geology track within the Paper-a-Day archive.",
+        details: "Queued after Paper 03 to deepen the Oregon geology track within the Paper-a-Day archive.",
         tags: ["Oregon", "LiDAR", "Geoscience"],
         url: "",
         linkLabel: "Queued",
@@ -1248,24 +1202,24 @@
     const STAGES = [
       {
         label: "Stage 01 · Source Grounding",
-        title: "Start With Public Empirical Data",
-        desc: "Every paper begins with a real, publicly verifiable dataset—such as wastewater surveillance, mutational scanning tables, legacy quadrangle maps, or state LiDAR/stratigraphic records. No synthetic placeholders are allowed to masquerade as evidence.",
-        inputs: "Public repositories, USGS/DOGAMI/NMBGMR maps, CDC & Zenodo archives",
-        tools: "Web research, raw CSV/GeoTIFF downloads, source provenance logging",
-        gate: "Every number must trace back to a specific file, URL, or record ID."
+        title: "Start With Public Geologic Data",
+        desc: "Every paper begins with a real, publicly verifiable earth-science dataset—such as legacy quadrangle maps, stratigraphic logs, USGS/NMBGMR/DOGAMI reports, or LiDAR elevation grids. No synthetic placeholders are allowed to masquerade as evidence.",
+        inputs: "Public geologic repositories, USGS/DOGAMI/NMBGMR maps, Zenodo archives",
+        tools: "Web research, raw GeoTIFF/shapefile/CSV downloads, provenance logging",
+        gate: "Every number and map unit must trace back to a specific file, URL, or record ID."
       },
       {
         label: "Stage 02 · Computation & Figures",
         title: "Run Reproducible Python & GIS Pipelines",
-        desc: "Before drafting prose, scripts run summary statistics, hypothesis tests, spatial overlays, and colorblind-safe figures so the manuscript argues from computed outputs rather than intuition.",
-        inputs: "Cleaned raw data tables, shapefiles, and raster elevation layers",
+        desc: "Before drafting prose, scripts run summary statistics, spatial overlays, seam-discrepancy checks, and colorblind-safe figures so the manuscript argues from computed outputs rather than intuition.",
+        inputs: "Cleaned spatial tables, shapefiles, and raster elevation layers",
         tools: "Python (pandas, SciPy, scikit-learn, GeoPandas, rasterio), Matplotlib",
         gate: "Zero hard-coded chart values; scripts reproduce all tables and figures."
       },
       {
         label: "Stage 03 · Structured Drafting",
         title: "Draft & Tighten With ChatGPT Astra 6.3",
-        desc: "ChatGPT Astra 6.3 accelerates outline locking, LaTeX/Markdown structuring, methods clarity, and equation formatting—keeping each manuscript focused on a single defensible scientific spine.",
+        desc: "ChatGPT Astra 6.3 accelerates outline locking, LaTeX/Markdown structuring, methods clarity, and equation formatting—keeping each manuscript focused on a single defensible geological spine.",
         inputs: "Verified results tables, figures, and narrow research question",
         tools: "ChatGPT Astra 6.3 with strict citation and placeholder guardrails",
         gate: "Clear scope, explicit limitations, and disclosed AI assistance."
@@ -1275,7 +1229,7 @@
         title: "Red-Team the Manuscript Before Release",
         desc: "Drafts undergo adversarial critique to surface major methodological flaws, minor wording issues, overclaims, missing assumptions, and unverified references before anything is archived.",
         inputs: "Complete draft manuscript, figures, and reference list",
-        tools: "Structured flaw-audit prompts and human geoscience/data review",
+        tools: "Structured flaw-audit prompts and human geoscience review",
         gate: "Claims calibrated to match actual statistical and field uncertainty."
       },
       {
